@@ -1,0 +1,325 @@
+@use '../../styles/mixins' as *;
+@use '../../styles/easings' as *;
+@use '../../styles/keyframes' as kf;
+
+@include kf.kf-scale-in;
+
+.card {
+  position: relative;
+  @include card;
+  display: flex;
+  gap: 16px;
+  padding: 18px 20px;
+  overflow: hidden;
+  // transform/opacity анимирует framer — здесь только тень и рамка
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+
+    .actions {
+      opacity: 1;
+    }
+
+    .dragHandle {
+      opacity: 1;
+    }
+
+    .priorityStripe {
+      width: 6px;
+    }
+  }
+
+  &.done {
+    .title {
+      text-decoration: line-through;
+      color: var(--text-tertiary);
+    }
+  }
+}
+
+.priorityStripe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--priority-color);
+  border-radius: 0 4px 4px 0;
+  transition: width 0.2s ease;
+}
+
+.dragHandle {
+  @include button-reset;
+  flex-shrink: 0;
+  position: relative;
+  width: 20px;
+  height: 22px;
+  // Прижимаем к верхней строке карточки, иначе как flex-элемент
+  // растягивается на всю высоту и иконка «висит» по центру
+  align-self: flex-start;
+  margin-top: 2px;
+  @include flex-center;
+  color: var(--text-tertiary);
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 0.2s ease;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  // Хитбокс 44x44 через псевдоэлемент: увеличивает площадь нажатия,
+  // не растягивая саму кнопку и не ломая выравнивание
+  @media (hover: none) {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 50% 50% auto auto;
+      width: 44px;
+      height: 44px;
+      transform: translate(50%, -50%);
+    }
+  }
+}
+
+.dragging {
+  z-index: 40;
+
+  .card {
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.checkbox {
+  @include button-reset;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 7px;
+  border: 2px solid var(--border);
+  @include flex-center;
+  color: transparent;
+  transition: border-color 0.25s ease, background-color 0.25s ease,
+    color 0.25s ease;
+
+  &:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  &.checked {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: white;
+    animation: scaleIn 0.3s $ease-spring;
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.topRow {
+  @include flex-between;
+  gap: 12px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: default;
+  transition: color 0.3s ease;
+}
+
+.editInput {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--bg-tertiary);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  border: 2px solid var(--accent);
+  outline: none;
+  animation: scaleIn 0.2s $ease-spring;
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.iconBtn {
+  @include button-reset;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  @include flex-center;
+  color: var(--text-tertiary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+  }
+
+  &.danger:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+  }
+}
+
+.description {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.meta {
+  @include flex-between;
+  gap: 12px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.rightMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.due {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--bg-tertiary);
+
+  &.urgent {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+  }
+}
+
+.priorityBadge {
+  @include button-reset;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--bg-tertiary);
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.statusBadge {
+  @include button-reset;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: var(--accent);
+    color: white;
+  }
+}
+
+.menuBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+}
+
+.menu {
+  position: absolute;
+  top: 44px;
+  right: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  min-width: 160px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  button {
+    @include button-reset;
+    text-align: left;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+  }
+}
+
+// На тач-устройствах hover нет — кнопки должны быть видны всегда
+@media (hover: none) {
+  .actions {
+    opacity: 1;
+  }
+
+  .dragHandle {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 14px 14px 14px 16px;
+    gap: 10px;
+  }
+
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

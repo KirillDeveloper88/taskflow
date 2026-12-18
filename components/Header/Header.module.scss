@@ -1,0 +1,249 @@
+@use '../../styles/mixins' as *;
+@use '../../styles/easings' as *;
+@use '../../styles/keyframes' as kf;
+
+@include kf.kf-slide-up;
+
+.header {
+  @include flex-between;
+  gap: 24px;
+  padding: 20px 32px;
+  @include glass;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  animation: slideUp 0.5s $ease-out-expo;
+  flex-wrap: wrap;
+}
+
+.greeting {
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+.date {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  text-transform: capitalize;
+  margin-top: 2px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 240px;
+  padding: 10px 34px 10px 36px;
+  border-radius: 10px;
+  background: var(--bg-tertiary);
+  font-size: 13px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, width 0.25s ease;
+
+  &::placeholder {
+    color: var(--text-tertiary);
+  }
+
+  &:focus {
+    background: var(--bg-secondary);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+    width: 280px;
+  }
+}
+
+.searchHint {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  opacity: 0.8;
+  transition: opacity 0.15s ease;
+}
+
+.searchInput:focus ~ .searchHint {
+  opacity: 0;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.select {
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+  padding-right: 4px;
+
+  option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+}
+
+.themeBtn {
+  @include button-reset;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-tertiary);
+  @include flex-center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  &:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+.themeIconWrap {
+  display: flex;
+  transition: transform 0.5s $ease-spring;
+
+  .themeBtn:hover & {
+    transform: rotate(180deg);
+  }
+}
+
+.addBtn {
+  @include button-reset;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--gradient-primary);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(99, 102, 241, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.addBtnHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  box-shadow: none;
+}
+
+// === Адаптив ===
+
+@media (max-width: 1100px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .searchBox {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .searchInput {
+    width: 100%;
+
+    &:focus {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+  }
+
+  .greeting h2 {
+    font-size: 18px;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+
+  .searchBox {
+    flex-basis: 100%;
+  }
+
+  .filterGroup {
+    flex: 1;
+  }
+
+  .select {
+    flex: 1;
+  }
+
+  .addBtn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .addBtnHint,
+  .searchHint {
+    display: none;
+  }
+}

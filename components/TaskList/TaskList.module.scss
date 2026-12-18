@@ -1,0 +1,57 @@
+@use '../../styles/mixins' as *;
+@use '../../styles/easings' as *;
+@use '../../styles/keyframes' as kf;
+
+@include kf.kf-pulse-ring;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty {
+  @include flex-center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 80px 20px;
+  text-align: center;
+  @include card;
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    max-width: 320px;
+  }
+}
+
+.emptyIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  @include flex-center;
+  animation: pulse-ring 2s infinite;
+}
+
+.hints {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
